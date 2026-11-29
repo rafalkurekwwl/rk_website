@@ -959,6 +959,13 @@ function initServicesSection() {
             { text: 'Awards' },
             { text: 'Events' },
             { text: 'New Office' }
+        ],
+        ai: [
+            { text: 'Brand voice' },
+            { text: 'Prompty' },
+            { text: 'Zasady' },
+            { text: 'Szablony' },
+            { text: 'Spójność' }
         ]
     };
 
