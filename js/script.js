@@ -1230,35 +1230,52 @@ function initFlipbooks() {
   if (!flipbooks.length) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  flipbooks.forEach((img) => {
-    if (img.flipbookReady) return;
-    img.flipbookReady = true;
+  flipbooks.forEach((base) => {
+    if (base.flipbookReady) return;
+    base.flipbookReady = true;
 
-    const frames = img.dataset.frames.split(',').map((f) => f.trim()).filter(Boolean);
-    if (frames.length < 2 || reduceMotion) return;
+    const sources = base.dataset.frames.split(',').map((f) => f.trim()).filter(Boolean);
+    if (sources.length < 2 || reduceMotion) return;
 
-    const interval = 1000 / (parseFloat(img.dataset.fps) || 6);
+    const interval = 1000 / (parseFloat(base.dataset.fps) || 6);
+    let layers = null;
     let index = 0;
     let timer = null;
-    let loaded = false;
     let visible = false;
 
-    const preload = () => {
-      if (loaded) return Promise.resolve();
-      loaded = true;
-      return Promise.all(frames.map((src) => {
-        const frame = new Image();
+    const build = () => {
+      if (layers) return layers;
+      const parent = base.parentElement;
+      parent.classList.add('flipbook');
+      const overlays = sources.slice(1).map((src) => {
+        const frame = base.cloneNode(false);
+        frame.classList.remove('js-flipbook');
+        frame.classList.add('flipbook-frame');
+        frame.removeAttribute('data-frames');
+        frame.removeAttribute('data-fps');
+        frame.alt = '';
+        frame.loading = 'eager';
         frame.src = src;
-        return frame.decode ? frame.decode().catch(() => {}) : Promise.resolve();
-      }));
+        parent.appendChild(frame);
+        return frame;
+      });
+      layers = Promise.all(overlays.map((frame) => (frame.decode ? frame.decode().catch(() => {}) : Promise.resolve()))).then(() => overlays);
+      return layers;
+    };
+
+    const show = (overlays) => {
+      overlays.forEach((frame, i) => frame.classList.toggle('is-current', i === index - 1));
     };
 
     const start = () => {
-      if (timer || !visible) return;
-      timer = setInterval(() => {
-        index = (index + 1) % frames.length;
-        img.src = frames[index];
-      }, interval);
+      if (timer || !visible || !layers) return;
+      layers.then((overlays) => {
+        if (timer || !visible) return;
+        timer = setInterval(() => {
+          index = (index + 1) % sources.length;
+          show(overlays);
+        }, interval);
+      });
     };
 
     const stop = () => {
@@ -1270,14 +1287,15 @@ function initFlipbooks() {
       entries.forEach((entry) => {
         visible = entry.isIntersecting;
         if (visible) {
-          preload().then(start);
+          build();
+          start();
         } else {
           stop();
         }
       });
-    }, { rootMargin: '200px 0px' });
+    }, { rootMargin: '300px 0px' });
 
-    observer.observe(img);
+    observer.observe(base);
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop();

@@ -2010,3 +2010,17 @@ body.lightbox-is-open {
         font-size: var(--font-s);
     }
 }
+
+.flipbook {
+    position: relative;
+}
+
+.flipbook .flipbook-frame {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+}
+
+.flipbook .flipbook-frame.is-current {
+    visibility: visible;
+}
