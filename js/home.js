@@ -343,6 +343,56 @@ function initMarquee() {
       repeat: -1
     }
   );
+
+  initMarqueeWheelBoost(marqueeWrapper);
+}
+
+function initMarqueeWheelBoost(marqueeWrapper) {
+  const hitArea = marqueeWrapper.closest('.hero-title') || marqueeWrapper;
+
+  if (marqueeWrapper.wheelBoost) {
+    window.removeEventListener('mousemove', marqueeWrapper.wheelBoost.onMove);
+    window.removeEventListener('wheel', marqueeWrapper.wheelBoost.onWheel);
+    gsap.ticker.remove(marqueeWrapper.wheelBoost.onTick);
+  }
+
+  const maxBoost = 14;
+  const sensitivity = 0.04;
+  const decay = 0.975;
+  let boost = 0;
+  let pointerX = -1;
+  let pointerY = -1;
+
+  const isPointerOverText = () => {
+    const rect = hitArea.getBoundingClientRect();
+    return pointerX >= rect.left && pointerX <= rect.right && pointerY >= rect.top && pointerY <= rect.bottom;
+  };
+
+  const onMove = (e) => {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+  };
+
+  const onWheel = (e) => {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    if (!isPointerOverText()) return;
+    boost = Math.min(maxBoost, boost + Math.abs(e.deltaY) * sensitivity);
+  };
+
+  const onTick = () => {
+    const tween = marqueeWrapper.marqueeTween;
+    if (!tween) return;
+    boost *= Math.pow(decay, gsap.ticker.deltaRatio());
+    if (boost < 0.01) boost = 0;
+    tween.timeScale(1 + boost);
+  };
+
+  window.addEventListener('mousemove', onMove, { passive: true });
+  window.addEventListener('wheel', onWheel, { passive: true });
+  gsap.ticker.add(onTick);
+
+  marqueeWrapper.wheelBoost = { onMove, onWheel, onTick };
 }
 
 function runHeroIntroSequence() {

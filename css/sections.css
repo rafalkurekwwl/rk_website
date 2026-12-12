@@ -271,9 +271,9 @@ body.is-video-playing .main-header {
         left: 220px;
         z-index: 100;
         pointer-events: none;
-        height: 1.05em;
+        height: var(--logo-height);
         overflow: hidden;
-        align-items: center;
+        align-items: flex-start;
     }
 }
 .hamburger-btn {
