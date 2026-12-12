@@ -122,6 +122,7 @@ function initApp() {
 
   initServicesSection();
   initScrollingGallery();
+  initFlipbooks();
   initDynamicHeader();
 
   if (typeof runHomepageAnimations === 'function' && document.getElementById('hero-section')) {
@@ -1222,4 +1223,65 @@ function initPageTransitions() {
             });
         });
     });
+}
+
+function initFlipbooks() {
+  const flipbooks = document.querySelectorAll('.js-flipbook[data-frames]');
+  if (!flipbooks.length) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  flipbooks.forEach((img) => {
+    if (img.flipbookReady) return;
+    img.flipbookReady = true;
+
+    const frames = img.dataset.frames.split(',').map((f) => f.trim()).filter(Boolean);
+    if (frames.length < 2 || reduceMotion) return;
+
+    const interval = 1000 / (parseFloat(img.dataset.fps) || 6);
+    let index = 0;
+    let timer = null;
+    let loaded = false;
+    let visible = false;
+
+    const preload = () => {
+      if (loaded) return Promise.resolve();
+      loaded = true;
+      return Promise.all(frames.map((src) => {
+        const frame = new Image();
+        frame.src = src;
+        return frame.decode ? frame.decode().catch(() => {}) : Promise.resolve();
+      }));
+    };
+
+    const start = () => {
+      if (timer || !visible) return;
+      timer = setInterval(() => {
+        index = (index + 1) % frames.length;
+        img.src = frames[index];
+      }, interval);
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          preload().then(start);
+        } else {
+          stop();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+
+    observer.observe(img);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+  });
 }

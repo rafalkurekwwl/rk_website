@@ -358,8 +358,8 @@ function initMarqueeWheelBoost(marqueeWrapper) {
     gsap.ticker.remove(marqueeWrapper.wheelBoost.onTick);
   }
 
-  const maxBoost = 14;
-  const sensitivity = 0.04;
+  const maxBoost = 20;
+  const sensitivity = 0.06;
   const decay = 0.975;
   const cycleDuration = tween.duration();
   let boost = 0;
@@ -385,12 +385,13 @@ function initMarqueeWheelBoost(marqueeWrapper) {
     if (!isPointerOverText()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    boost = gsap.utils.clamp(-maxBoost, maxBoost, boost + e.deltaY * sensitivity);
+    if (e.deltaY <= 0) return;
+    boost = Math.min(maxBoost, boost + e.deltaY * sensitivity);
   };
 
   const onTick = (time, deltaTime) => {
     boost *= Math.pow(decay, gsap.ticker.deltaRatio());
-    if (Math.abs(boost) < 0.01) boost = 0;
+    if (boost < 0.01) boost = 0;
     progress += (deltaTime / 1000 / cycleDuration) * (1 + boost);
     progress = gsap.utils.wrap(0, 1, progress);
     tween.progress(progress);
