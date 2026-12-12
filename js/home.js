@@ -349,19 +349,25 @@ function initMarquee() {
 
 function initMarqueeWheelBoost(marqueeWrapper) {
   const hitArea = marqueeWrapper.closest('.hero-title') || marqueeWrapper;
+  const tween = marqueeWrapper.marqueeTween;
+  if (!tween) return;
 
   if (marqueeWrapper.wheelBoost) {
     window.removeEventListener('mousemove', marqueeWrapper.wheelBoost.onMove);
-    window.removeEventListener('wheel', marqueeWrapper.wheelBoost.onWheel);
+    window.removeEventListener('wheel', marqueeWrapper.wheelBoost.onWheel, true);
     gsap.ticker.remove(marqueeWrapper.wheelBoost.onTick);
   }
 
   const maxBoost = 14;
   const sensitivity = 0.04;
   const decay = 0.975;
+  const cycleDuration = tween.duration();
   let boost = 0;
+  let progress = tween.progress();
   let pointerX = -1;
   let pointerY = -1;
+
+  tween.pause();
 
   const isPointerOverText = () => {
     const rect = hitArea.getBoundingClientRect();
@@ -377,19 +383,21 @@ function initMarqueeWheelBoost(marqueeWrapper) {
     pointerX = e.clientX;
     pointerY = e.clientY;
     if (!isPointerOverText()) return;
-    boost = Math.min(maxBoost, boost + Math.abs(e.deltaY) * sensitivity);
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    boost = gsap.utils.clamp(-maxBoost, maxBoost, boost + e.deltaY * sensitivity);
   };
 
-  const onTick = () => {
-    const tween = marqueeWrapper.marqueeTween;
-    if (!tween) return;
+  const onTick = (time, deltaTime) => {
     boost *= Math.pow(decay, gsap.ticker.deltaRatio());
-    if (boost < 0.01) boost = 0;
-    tween.timeScale(1 + boost);
+    if (Math.abs(boost) < 0.01) boost = 0;
+    progress += (deltaTime / 1000 / cycleDuration) * (1 + boost);
+    progress = gsap.utils.wrap(0, 1, progress);
+    tween.progress(progress);
   };
 
   window.addEventListener('mousemove', onMove, { passive: true });
-  window.addEventListener('wheel', onWheel, { passive: true });
+  window.addEventListener('wheel', onWheel, { passive: false, capture: true });
   gsap.ticker.add(onTick);
 
   marqueeWrapper.wheelBoost = { onMove, onWheel, onTick };
