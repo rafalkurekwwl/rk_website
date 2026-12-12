@@ -443,10 +443,10 @@ function initLargePortfolioItems() {
 
   largeItems.forEach(item => {
     const mask = item.querySelector('.portfolio-image-mask');
-    const image = item.querySelector('.portfolio-image');
+    const image = item.querySelectorAll('.portfolio-image');
     const title = item.querySelector('.portfolio-caption-title');
 
-    if (!mask || !image) return;
+    if (!mask || !image.length) return;
 
     gsap.set(mask, { clipPath: 'inset(0px)' });
     gsap.set(image, { scale: 1.0 });
