@@ -1356,7 +1356,7 @@ function initPrinciples() {
   const items = section.querySelectorAll('.principles-item');
   if (!aside || !block || !words || !wordEls.length || !items.length) return;
 
-  const easeIn = 50;
+  const easeIn = 100;
   const easeOut = 150;
   const desktop = window.matchMedia('(min-width: 1024px)');
   let ticking = false;

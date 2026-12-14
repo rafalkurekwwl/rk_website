@@ -2064,10 +2064,11 @@ li a:not([class]):focus-visible {
 }
 
 .principles-words {
-    font-size: var(--font-xl);
+    font-family: var(--font-family-base);
+    font-size: 2rem;
     font-weight: 500;
     line-height: 1.1;
-    letter-spacing: -0.022em;
+    letter-spacing: -1px;
     margin: 24px 0 0;
 }
 
@@ -2091,10 +2092,11 @@ li a:not([class]):focus-visible {
 
 .principles-item {
     max-width: 728px;
-    font-size: var(--font-l);
+    font-family: var(--font-family-base);
+    font-size: 2rem;
     font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.0275em;
+    line-height: 1.1;
+    letter-spacing: -1px;
     margin: 0;
 }
 
