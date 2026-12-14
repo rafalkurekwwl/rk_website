@@ -1347,51 +1347,73 @@ function initFlipbooks() {
 
 function initPrinciples() {
   const section = document.querySelector('.principles');
-  if (!section || typeof ScrollTrigger === 'undefined') return;
+  if (!section) return;
 
   const aside = section.querySelector('.principles-aside');
-  const sticky = section.querySelector('.principles-sticky');
-  const words = section.querySelectorAll('.principles-word');
+  const block = section.querySelector('.principles-sticky');
+  const words = section.querySelector('.principles-words');
+  const wordEls = section.querySelectorAll('.principles-word');
   const items = section.querySelectorAll('.principles-item');
-  if (!aside || !sticky || !words.length || !items.length) return;
+  if (!aside || !block || !words || !wordEls.length || !items.length) return;
 
-  const releaseDistance = 100;
+  const easeIn = 50;
+  const easeOut = 150;
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  let ticking = false;
 
-  const setActive = (index) => {
-    words.forEach((word, i) => word.classList.toggle('is-active', i === index));
+  const soft = (x, w) => {
+    if (x <= -w / 2) return 0;
+    if (x >= w / 2) return x;
+    const t = x + w / 2;
+    return (t * t) / (2 * w);
   };
 
-  const stickyTop = () => parseFloat(getComputedStyle(sticky).top) || 0;
+  const setActive = (index) => {
+    wordEls.forEach((word, i) => word.classList.toggle('is-active', i === index));
+  };
 
-  const mm = gsap.matchMedia();
+  const update = () => {
+    ticking = false;
 
-  mm.add('(min-width: 1024px)', () => {
-    setActive(0);
+    if (!desktop.matches) {
+      block.style.transform = '';
+      section.classList.remove('is-pinned');
+      return;
+    }
 
-    const triggers = Array.from(items).map((item, index) => ScrollTrigger.create({
-      trigger: item,
-      start: () => `top ${stickyTop() + 1}px`,
-      onEnter: () => setActive(index),
-      onLeaveBack: () => setActive(Math.max(0, index - 1))
-    }));
+    const pinTop = parseFloat(getComputedStyle(block).scrollMarginTop) || 0;
+    const asideRect = aside.getBoundingClientRect();
+    const natural = asideRect.top;
+    const height = block.offsetHeight;
+    const limit = asideRect.bottom - height;
 
-    const drift = gsap.fromTo(sticky, { y: 0 }, {
-      y: -releaseDistance / 2,
-      ease: 'power1.in',
-      scrollTrigger: {
-        trigger: aside,
-        start: () => `bottom ${stickyTop() + sticky.offsetHeight + releaseDistance}px`,
-        end: () => `bottom ${stickyTop() + sticky.offsetHeight}px`,
-        scrub: true,
-        invalidateOnRefresh: true
-      }
+    const pinned = pinTop + soft(natural - pinTop, easeIn);
+    const top = limit - soft(limit - pinned, easeOut);
+
+    block.style.transform = `translate3d(0, ${(top - natural).toFixed(2)}px, 0)`;
+
+    const isPinned = natural <= pinTop;
+    section.classList.toggle('is-pinned', isPinned);
+    if (!isPinned) return;
+
+    const line = words.getBoundingClientRect().top + 1;
+    let active = 0;
+    items.forEach((item, i) => {
+      if (item.getBoundingClientRect().top <= line) active = i;
     });
+    setActive(active);
+  };
 
-    return () => {
-      triggers.forEach((t) => t.kill());
-      drift.scrollTrigger && drift.scrollTrigger.kill();
-      drift.kill();
-      gsap.set(sticky, { clearProps: 'transform' });
-    };
-  });
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  if (window.lenis && typeof window.lenis.on === 'function') {
+    window.lenis.on('scroll', requestUpdate);
+  }
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  update();
 }
