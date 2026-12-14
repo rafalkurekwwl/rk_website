@@ -595,72 +595,30 @@ function initCustomCursors() {
   const logoFooters = document.querySelectorAll('.logo-footer, .logo-footer-two');
   if (!allCursors.length) return;
 
-  let pointerX = -1;
-  let pointerY = -1;
-  let activeTarget = null;
-  let ticking = false;
+  window.addEventListener('mousemove', (e) => {
+    gsap.to(allCursors, { x: e.clientX, y: e.clientY, duration: 0.2, ease: 'power2.out' });
+  });
 
   const showCursor = (el) => gsap.to(el, { opacity: 1, scale: 1, duration: 0.1, ease: 'power3.out', overwrite: true });
   const hideCursors = () => gsap.to(allCursors, { opacity: 0, scale: 0.7, duration: 0.2, ease: 'power3.in', overwrite: true });
 
-  const setActive = (target) => {
-    if (target === activeTarget) return;
-    activeTarget = target;
-    hideCursors();
-    if (!target) return;
-    if (target.classList.contains('portfolio-item')) {
-      if (!portfolioCursor) return;
-      gsap.set(portfolioCursor, { backgroundColor: target.dataset.color || '#000000' });
-      showCursor(portfolioCursor);
-    } else if (smileCursor) {
-      showCursor(smileCursor);
-    }
-  };
-
-  const targetAtPointer = () => {
-    if (pointerX < 0) return null;
-    const el = document.elementFromPoint(pointerX, pointerY);
-    if (!el) return null;
-    return el.closest('.portfolio-item, .logo-footer, .logo-footer-two');
-  };
-
-  const recheck = () => {
-    ticking = false;
-    setActive(targetAtPointer());
-  };
-
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(recheck);
-  };
-
-  window.addEventListener('mousemove', (e) => {
-    pointerX = e.clientX;
-    pointerY = e.clientY;
-    gsap.to(allCursors, { x: e.clientX, y: e.clientY, duration: 0.2, ease: 'power2.out' });
-  });
-
   portfolioItems.forEach(item => {
-    item.addEventListener('mouseenter', () => setActive(item));
-    item.addEventListener('mouseleave', () => setActive(targetAtPointer()));
+    item.addEventListener('mouseenter', () => {
+      hideCursors();
+      const color = item.dataset.color || '#000000';
+      gsap.set(portfolioCursor, { backgroundColor: color });
+      showCursor(portfolioCursor);
+    });
+    item.addEventListener('mouseleave', hideCursors);
   });
 
   logoFooters.forEach(logo => {
-    logo.addEventListener('mouseenter', () => setActive(logo));
-    logo.addEventListener('mouseleave', () => setActive(targetAtPointer()));
+    logo.addEventListener('mouseenter', () => {
+        hideCursors();
+        if (smileCursor) showCursor(smileCursor);
+    });
+    logo.addEventListener('mouseleave', hideCursors);
   });
-
-  document.documentElement.addEventListener('mouseleave', () => {
-    pointerX = -1;
-    setActive(null);
-  });
-
-  if (window.lenis && typeof window.lenis.on === 'function') {
-    window.lenis.on('scroll', onScroll);
-  } else {
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
 }
 
 function initSpecialLinks() {
