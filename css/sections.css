@@ -2051,3 +2051,75 @@ li a:not([class]):focus-visible {
     white-space: nowrap;
     margin-left: 1.5em;
 }
+
+.principles {
+    --principles-top: var(--padding-top-l);
+}
+
+.principles .sto_full {
+    align-items: stretch;
+    padding-bottom: var(--padding-top-l);
+}
+
+.principles-words {
+    font-size: var(--font-xl);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    margin-top: 2.5rem;
+    margin-bottom: 0;
+}
+
+.principles-word {
+    color: var(--gray-color-font);
+}
+
+.principles-word.is-active {
+    color: var(--black-color-font);
+}
+
+.principles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 2.5rem;
+}
+
+.principles-item {
+    max-width: 728px;
+    font-size: var(--font-l);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.0275em;
+    margin: 0;
+}
+
+.principles-note {
+    max-width: 428px;
+    font-size: var(--font-s);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 3rem 0 0;
+}
+
+@media (min-width: 1024px) {
+    .principles-sticky {
+        position: sticky;
+        top: var(--principles-top);
+        will-change: transform;
+    }
+
+    .principles-words {
+        margin-top: 0;
+    }
+
+    .principles-aside {
+        padding-top: 2.5rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    .principles-word {
+        color: inherit;
+    }
+}

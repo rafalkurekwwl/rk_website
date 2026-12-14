@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initShowreel();
     initSocialProof();
     initExpandShowreel();
-    initProcessWidget();
 });
 
 function initPersonalGallery() {
@@ -872,88 +871,3 @@ function initExpandShowreel() {
 
 }
 
-function initProcessWidget() {
-    const widgetList = document.querySelector('.process-titles-list');
-    if (!widgetList) return;
-
-    const processDescData = [
-        "Każdy projekt zaczynam od poznania Twojego biznesu, celów i wyzwań. Dobry design wymaga kontekstu.",
-        "Określam pozycjonowanie, grupę docelową i wyróżniki marki. To fundament, na którym buduję każdą decyzję projektową.",
-        "Projektuję, prezentuję, omawiam, dopracowuję. Każdy etap konsultuję z Tobą, żeby efekt końcowy był dokładnie tam, gdzie powinien.",
-        "Dostarczam gotowe materiały wraz z wytycznymi do ich stosowania. Po wdrożeniu pozostaję dostępny, jeśli zajdzie taka potrzeba."
-    ];
-
-    let currentIndex = 0;
-    let isAnimating = false;
-    let autoPlayTimer;
-    const AUTOPLAY_DELAY = 9000;
-
-    const animGroup = document.querySelector('.process-anim-group');
-    const descEl = document.getElementById('proc-desc');
-    const buttons = document.querySelectorAll('.process-title-btn');
-
-    function goToStep(newIndex) {
-        if (newIndex === currentIndex || isAnimating) return;
-        isAnimating = true;
-
-        buttons.forEach(btn => btn.classList.remove('is-active'));
-        buttons[newIndex].classList.add('is-active');
-
-        gsap.to(animGroup, {
-            y: 10,
-            opacity: 0,
-            duration: 0.4,
-            ease: "power2.in",
-            onComplete: () => {
-
-                descEl.textContent = processDescData[newIndex];
-
-                gsap.fromTo(animGroup,
-                    { y: -10, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.2,
-                        ease: "power2.out",
-                        onComplete: () => {
-                            currentIndex = newIndex;
-                            isAnimating = false;
-                        }
-                    }
-                );
-            }
-        });
-    }
-
-    function startAutoPlay() {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(() => {
-            const nextIndex = (currentIndex + 1) % processDescData.length;
-            goToStep(nextIndex);
-        }, AUTOPLAY_DELAY);
-    }
-
-    function stopAutoPlay() {
-        clearInterval(autoPlayTimer);
-    }
-
-    buttons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-
-            const clickedIndex = parseInt(e.currentTarget.getAttribute('data-index'));
-            goToStep(clickedIndex);
-            stopAutoPlay();
-            startAutoPlay();
-        });
-    });
-
-    ScrollTrigger.create({
-        trigger: widgetList,
-        start: "top 80%",
-        end: "bottom 20%",
-        onEnter: startAutoPlay,
-        onLeave: stopAutoPlay,
-        onEnterBack: startAutoPlay,
-        onLeaveBack: stopAutoPlay
-    });
-}
