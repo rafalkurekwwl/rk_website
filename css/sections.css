@@ -895,8 +895,9 @@ body.is-video-playing .hero-center-group {
     color: inherit;
 }
 
-.portfolio-item:hover {
-    cursor: none;
+html.is-hover-cursor,
+html.is-hover-cursor * {
+    cursor: none !important;
 }
 
 .portfolio-image-container {
@@ -1727,10 +1728,6 @@ body.lightbox-is-open {
     align-items: flex-start;
 }
 
-.logo-footer:hover,
-.logo-footer-two {
-    cursor: none;
-}
 
 .align-top {
     display: flex;
