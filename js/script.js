@@ -122,6 +122,7 @@ function initApp() {
 
   initServicesSection();
   initScrollingGallery();
+  initPrinciples();
   initFlipbooks();
   initDynamicHeader();
 
@@ -1341,5 +1342,56 @@ function initFlipbooks() {
       if (document.hidden) stop();
       else start();
     });
+  });
+}
+
+function initPrinciples() {
+  const section = document.querySelector('.principles');
+  if (!section || typeof ScrollTrigger === 'undefined') return;
+
+  const aside = section.querySelector('.principles-aside');
+  const sticky = section.querySelector('.principles-sticky');
+  const words = section.querySelectorAll('.principles-word');
+  const items = section.querySelectorAll('.principles-item');
+  if (!aside || !sticky || !words.length || !items.length) return;
+
+  const releaseDistance = 100;
+
+  const setActive = (index) => {
+    words.forEach((word, i) => word.classList.toggle('is-active', i === index));
+  };
+
+  const stickyTop = () => parseFloat(getComputedStyle(sticky).top) || 0;
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 1024px)', () => {
+    setActive(0);
+
+    const triggers = Array.from(items).map((item, index) => ScrollTrigger.create({
+      trigger: item,
+      start: () => `top ${stickyTop() + 1}px`,
+      onEnter: () => setActive(index),
+      onLeaveBack: () => setActive(Math.max(0, index - 1))
+    }));
+
+    const drift = gsap.fromTo(sticky, { y: 0 }, {
+      y: -releaseDistance / 2,
+      ease: 'power1.in',
+      scrollTrigger: {
+        trigger: aside,
+        start: () => `bottom ${stickyTop() + sticky.offsetHeight + releaseDistance}px`,
+        end: () => `bottom ${stickyTop() + sticky.offsetHeight}px`,
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    return () => {
+      triggers.forEach((t) => t.kill());
+      drift.scrollTrigger && drift.scrollTrigger.kill();
+      drift.kill();
+      gsap.set(sticky, { clearProps: 'transform' });
+    };
   });
 }
