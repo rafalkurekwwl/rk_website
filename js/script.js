@@ -595,6 +595,7 @@ function initCustomCursors() {
   const logoFooters = document.querySelectorAll('.logo-footer, .logo-footer-two');
   if (!allCursors.length) return;
 
+  const selector = '.portfolio-item, .logo-footer, .logo-footer-two';
   let pointerX = -1;
   let pointerY = -1;
   let activeTarget = null;
@@ -619,9 +620,7 @@ function initCustomCursors() {
 
   const targetAtPointer = () => {
     if (pointerX < 0) return null;
-    const el = document.elementFromPoint(pointerX, pointerY);
-    if (!el) return null;
-    return el.closest('.portfolio-item, .logo-footer, .logo-footer-two');
+    return targetFrom(document.elementFromPoint(pointerX, pointerY));
   };
 
   const recheck = () => {
@@ -635,20 +634,17 @@ function initCustomCursors() {
     requestAnimationFrame(recheck);
   };
 
+  const targetFrom = (el) => (el && el.closest ? el.closest(selector) : null);
+
   window.addEventListener('mousemove', (e) => {
     pointerX = e.clientX;
     pointerY = e.clientY;
     gsap.to(allCursors, { x: e.clientX, y: e.clientY, duration: 0.2, ease: 'power2.out' });
+    setActive(targetFrom(e.target));
   });
 
-  portfolioItems.forEach(item => {
-    item.addEventListener('mouseenter', () => setActive(item));
-    item.addEventListener('mouseleave', () => setActive(targetAtPointer()));
-  });
-
-  logoFooters.forEach(logo => {
-    logo.addEventListener('mouseenter', () => setActive(logo));
-    logo.addEventListener('mouseleave', () => setActive(targetAtPointer()));
+  [...portfolioItems, ...logoFooters].forEach(el => {
+    el.addEventListener('mouseleave', (e) => setActive(targetFrom(e.relatedTarget)));
   });
 
   document.documentElement.addEventListener('mouseleave', () => {
