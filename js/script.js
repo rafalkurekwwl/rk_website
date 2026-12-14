@@ -607,6 +607,7 @@ function initCustomCursors() {
   const setActive = (target) => {
     if (target === activeTarget) return;
     activeTarget = target;
+    document.documentElement.classList.toggle('is-hover-cursor', !!target);
     hideCursors();
     if (!target) return;
     if (target.classList.contains('portfolio-item')) {
