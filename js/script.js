@@ -1411,9 +1411,10 @@ function initPrinciples() {
   };
 
   if (window.lenis && typeof window.lenis.on === 'function') {
-    window.lenis.on('scroll', requestUpdate);
+    window.lenis.on('scroll', update);
+  } else {
+    window.addEventListener('scroll', requestUpdate, { passive: true });
   }
-  window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
   update();
 }

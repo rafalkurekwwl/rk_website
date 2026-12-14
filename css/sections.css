@@ -2112,7 +2112,7 @@ li a:not([class]):focus-visible {
     }
 
     .principles-sticky {
-        scroll-margin-top: calc(var(--logo-height) + var(--grid-margin));
+        scroll-margin-top: calc(var(--logo-height) + 2 * var(--grid-margin));
         will-change: transform;
     }
 }
