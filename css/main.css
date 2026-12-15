@@ -16,6 +16,7 @@
     --black-color: #090909;
     --black-color-font: #090909;
     --gray-color-font: #bfbfbf;
+    --gray-color-text: #737373;
     --light-color: #fcfcfc;
     --light-color-font: #fcfcfc;
     --secondary-color: #5e4caf;
@@ -1813,8 +1814,7 @@ html.is-hover-cursor * {
 .portfolio-caption-description {
     font-size: var(--font-xs);
     line-height: 1.1;
-    color: var(--gray-color-font);
-    transition: color 0.4s ease;
+    color: var(--gray-color-text);
 }
 
 @media (hover: hover) and (min-width: 1024px) {
