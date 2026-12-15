@@ -725,50 +725,53 @@ function initExpandShowreel() {
 
     if (cursor) {
         let isHovered = false;
+        let pointerX = -1;
+        let pointerY = -1;
 
-        gsap.set(cursor, { x: mask.offsetWidth / 2, y: mask.offsetHeight / 2 });
+        const center = () => ({ x: mask.offsetWidth / 2, y: mask.offsetHeight / 2 });
+        gsap.set(cursor, center());
 
-        mask.addEventListener('mouseenter', (e) => {
-            isHovered = true;
-            mask.classList.add('is-hovered');
-            gsap.killTweensOf(cursor);
+        const sync = (duration) => {
             const rect = mask.getBoundingClientRect();
-            gsap.to(cursor, {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top,
-                duration: 0.3,
-                ease: 'power3.out'
-            });
+            const inside = pointerX >= rect.left && pointerX <= rect.right && pointerY >= rect.top && pointerY <= rect.bottom;
+
+            if (inside) {
+                const enter = !isHovered;
+                if (enter) {
+                    isHovered = true;
+                    mask.classList.add('is-hovered');
+                }
+                gsap.to(cursor, {
+                    x: pointerX - rect.left,
+                    y: pointerY - rect.top,
+                    duration: enter ? 0.3 : duration,
+                    ease: 'power3.out',
+                    overwrite: true
+                });
+            } else if (isHovered) {
+                isHovered = false;
+                mask.classList.remove('is-hovered');
+                gsap.to(cursor, { ...center(), duration: 0.5, ease: 'power3.out', overwrite: true });
+            }
+        };
+
+        window.addEventListener('mousemove', (e) => {
+            pointerX = e.clientX;
+            pointerY = e.clientY;
+            sync(0.5);
+        }, { passive: true });
+
+        document.documentElement.addEventListener('mouseleave', () => {
+            pointerX = -1;
+            pointerY = -1;
+            sync(0.5);
         });
 
-        mask.addEventListener('mousemove', (e) => {
-            const rect = mask.getBoundingClientRect();
-            gsap.to(cursor, {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top,
-                duration: 0.5,
-                ease: 'power3.out'
-            });
-        });
-
-        mask.addEventListener('mouseleave', () => {
-            isHovered = false;
-            mask.classList.remove('is-hovered');
-            gsap.killTweensOf(cursor);
-            gsap.to(cursor, {
-                x: mask.offsetWidth / 2,
-                y: mask.offsetHeight / 2,
-                duration: 0.5,
-                ease: 'power3.out'
-            });
-        });
+        window.addEventListener('scroll', () => sync(0.35), { passive: true });
 
         gsap.ticker.add(() => {
             if (!isHovered && !gsap.isTweening(cursor)) {
-                gsap.set(cursor, {
-                    x: mask.offsetWidth / 2,
-                    y: mask.offsetHeight / 2
-                });
+                gsap.set(cursor, center());
             }
         });
     }
