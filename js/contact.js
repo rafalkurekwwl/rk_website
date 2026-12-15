@@ -1,16 +1,11 @@
-// =========================================================================
-// ===             GŁÓWNY SKRYPT DLA PODSTRONY KONTAKT             ===
-// =========================================================================
-
 if (window.gsap) {
     gsap.registerPlugin(ScrollToPlugin);
 }
 
-// --- UNIWERSALNA FUNKCJA DO AKTUALIZACJI WYSOKOŚCI ---
 function updateActivePanelHeight() {
     const panelsContainer = document.querySelector('.contact-panels');
     const activeButton = document.querySelector('.contact-option-btn.active');
-    
+
     if (!panelsContainer || !activeButton) return;
 
     const activePanel = document.getElementById(activeButton.dataset.target);
@@ -29,10 +24,6 @@ function updateActivePanelHeight() {
     }
 }
 
-
-/**
- * Inicjalizuje interaktywny przełącznik formularzy kontaktowych.
- */
 function initContactFormSwitcher() {
     const optionsContainer = document.querySelector('.contact-options');
     if (!optionsContainer) return;
@@ -45,7 +36,6 @@ function initContactFormSwitcher() {
 
     if (!panelsContainer || panels.length === 0 || !scrollTarget) return;
 
-    /* Wyłącz interaktywność wszystkich paneli na starcie */
     panels.forEach(p => { p.style.pointerEvents = 'none'; });
 
     let activePanel = null;
@@ -64,7 +54,7 @@ function initContactFormSwitcher() {
             const targetPanel = document.getElementById(targetPanelId);
 
             if (targetPanel === activePanel) return;
-            
+
             isAnimating = true;
             buttons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');
@@ -72,23 +62,21 @@ function initContactFormSwitcher() {
             const expandNewPanel = () => {
                 const tl = gsap.timeline({
                     onComplete: () => {
-                        // Usunęliśmy set 'auto', zostawiamy tylko odświeżenie i flagę
+
                         ScrollTrigger.refresh();
                         isAnimating = false;
                     }
                 });
 
                 if (targetPanel) {
-                    // --- OSTATECZNA POPRAWKA ---
-                    // Mierzymy wysokość PRZED animacją
+
                     const targetHeight = targetPanel.scrollHeight;
 
-                    // Używamy fromTo dla PEŁNEJ kontroli.
                     tl.fromTo(panelsContainer,
-                        { height: panelsContainer.offsetHeight }, // Startuj od obecnej wysokości (0)
-                        { height: targetHeight, duration: 1.0, ease: "power2.inOut" } // Animuj do DOKŁADNEJ zmierzonej wartości
+                        { height: panelsContainer.offsetHeight },
+                        { height: targetHeight, duration: 1.0, ease: "power2.inOut" }
                     );
-                    
+
                     tl.to(targetPanel, { maxHeight: targetHeight, duration: 0.8, ease: "power2.inOut" }, "<");
                     tl.to(targetPanel, { opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.5");
                     tl.call(() => {
@@ -100,7 +88,7 @@ function initContactFormSwitcher() {
                 }
                 activePanel = targetPanel;
             };
-            
+
             const startScrollAndExpand = () => {
                 if (window.lenis) {
                     const gridMargin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--grid-margin'));
@@ -112,7 +100,7 @@ function initContactFormSwitcher() {
                 }
                 expandNewPanel();
             };
-            
+
             const collapseOldPanel = gsap.timeline({ onComplete: startScrollAndExpand });
 
             if (activePanel) {
@@ -128,9 +116,6 @@ function initContactFormSwitcher() {
     });
 }
 
-/**
- * Inicjalizuje uniwersalny, interaktywny selektor opcji z inteligentnym zamykaniem.
- */
 function initInteractiveSelector(selectorId, allowMultiple) {
     const wrapper = document.getElementById(selectorId);
     if (!wrapper) return;
@@ -138,19 +123,19 @@ function initInteractiveSelector(selectorId, allowMultiple) {
     const trigger = wrapper.querySelector('.selector-label-area');
     const buttons = wrapper.querySelectorAll('.selector-btn');
     const hiddenInput = wrapper.querySelector('input[type="hidden"]');
-    
+
     let isOpen = false;
     let selectedValues = [];
 
     trigger.addEventListener('click', () => {
         const isSelected = wrapper.classList.contains('is-selected');
-        
+
         if (isSelected) {
-            isOpen = true; // Jeśli coś wybrano, kliknięcie w etykietę zawsze otwiera
+            isOpen = true;
         } else {
-            isOpen = !isOpen; // Jeśli puste, działa jak przełącznik
+            isOpen = !isOpen;
         }
-        
+
         wrapper.classList.toggle('is-open', isOpen);
         setTimeout(updateActivePanelHeight, 50);
     });
@@ -167,7 +152,7 @@ function initInteractiveSelector(selectorId, allowMultiple) {
                 } else {
                     selectedValues.push(value);
                 }
-            } else { // Logika dla jednego wyboru
+            } else {
                 if (button.classList.contains('active')) {
                     button.classList.remove('active');
                     selectedValues = [];
@@ -177,7 +162,7 @@ function initInteractiveSelector(selectorId, allowMultiple) {
                     selectedValues = [value];
                 }
             }
-            
+
             hiddenInput.value = selectedValues.join(', ');
             wrapper.classList.toggle('is-selected', selectedValues.length > 0);
         });
@@ -185,8 +170,7 @@ function initInteractiveSelector(selectorId, allowMultiple) {
 
     document.addEventListener('click', (event) => {
         const isSelected = wrapper.classList.contains('is-selected');
-        
-        // Zamykaj po kliknięciu na zewnątrz TYLKO wtedy, gdy nic nie jest wybrane
+
         if (isOpen && !wrapper.contains(event.target) && !isSelected) {
             isOpen = false;
             wrapper.classList.remove('is-open');
@@ -195,29 +179,23 @@ function initInteractiveSelector(selectorId, allowMultiple) {
     });
 }
 
-
-/**
- * Inicjalizuje wysyłkę formularza "Nowy Projekt" z walidacją.
- */
 function initProjektAjaxForm() {
     const form = document.getElementById('form-projekt');
     if (!form) return;
 
-    // --- NOWA FUNKCJA POMOCNICZA DO OBSŁUGI DYMKÓW ---
     const showTooltip = (fieldWrapper, message) => {
-        // Ukryj wszystkie inne dymki
+
         form.querySelectorAll('.validation-tooltip.is-visible').forEach(tt => tt.classList.remove('is-visible'));
 
         const tooltip = fieldWrapper.querySelector('.validation-tooltip');
         if (tooltip) {
             tooltip.innerHTML = `<span class="icon">!</span> ${message}`;
             tooltip.classList.add('is-visible');
-            // Dymek zniknie po 4 sekundach
+
             setTimeout(() => tooltip.classList.remove('is-visible'), 4000);
         }
     };
-    
-    // Pola do walidacji
+
     const imieInput = document.getElementById('projekt-imie');
     const emailInput = document.getElementById('projekt-email');
     const uslugiInput = document.getElementById('projekt-uslugi');
@@ -227,7 +205,6 @@ function initProjektAjaxForm() {
     form.addEventListener('submit', function(event) {
         event.preventDefault();
 
-        // --- NOWA LOGIKA WALIDACJI ---
         if (imieInput.value.trim() === '') {
             showTooltip(imieInput.closest('.form-group'), 'Wpisz imię lub nazwę firmy.');
             return;
@@ -248,11 +225,9 @@ function initProjektAjaxForm() {
             showTooltip(wiadomoscInput.closest('.form-group'), 'Opowiedz więcej o projekcie.');
             return;
         }
-        
-        // Ukryj wszystkie dymki przed wysłaniem
+
         form.querySelectorAll('.validation-tooltip.is-visible').forEach(tt => tt.classList.remove('is-visible'));
-        
-      
+
         if (typeof grecaptcha !== 'undefined') {
             grecaptcha.ready(function() {
             grecaptcha.execute('6Lfy1ssrAAAAAETjyQuFUu0Jh5oMg7Zj_Idd4IA4', { action: 'submit_projekt' }).then(function(token) {
@@ -264,7 +239,7 @@ function initProjektAjaxForm() {
         } else {
             console.warn('Google reCAPTCHA została zablokowana. Wysyłanie formularza bez tokenu.');
             const formData = new FormData(form);
-            formData.append('recaptcha_response', 'adblock_blocked'); 
+            formData.append('recaptcha_response', 'adblock_blocked');
             sendFormData(form, formData);
         }
     });
@@ -274,7 +249,6 @@ function initWspolpracaAjaxForm() {
     const form = document.getElementById('form-wspolpraca');
     if (!form) return;
 
-    // --- NOWA LOGIKA WALIDACJI ---
     const showTooltip = (fieldWrapper, message) => {
         form.querySelectorAll('.validation-tooltip.is-visible').forEach(tt => tt.classList.remove('is-visible'));
         const tooltip = fieldWrapper.querySelector('.validation-tooltip');
@@ -284,7 +258,7 @@ function initWspolpracaAjaxForm() {
             setTimeout(() => tooltip.classList.remove('is-visible'), 4000);
         }
     };
-    
+
     const imieInput = document.getElementById('wspolpraca-imie');
     const emailInput = document.getElementById('wspolpraca-email');
     const charakterInput = document.getElementById('wspolpraca-charakter-hidden');
@@ -293,7 +267,6 @@ function initWspolpracaAjaxForm() {
     form.addEventListener('submit', function(event) {
         event.preventDefault();
 
-        // Walidacja
         if (imieInput.value.trim() === '') {
             showTooltip(imieInput.closest('.form-group'), 'Wpisz imię lub nazwę firmy.');
             return;
@@ -312,7 +285,7 @@ function initWspolpracaAjaxForm() {
         }
 
         form.querySelectorAll('.validation-tooltip.is-visible').forEach(tt => tt.classList.remove('is-visible'));
-        
+
         if (typeof grecaptcha !== 'undefined') {
             grecaptcha.ready(function() {
             grecaptcha.execute('6Lfy1ssrAAAAAETjyQuFUu0Jh5oMg7Zj_Idd4IA4', { action: 'submit_projekt' }).then(function(token) {
@@ -324,15 +297,12 @@ function initWspolpracaAjaxForm() {
         } else {
             console.warn('Google reCAPTCHA została zablokowana. Wysyłanie formularza bez tokenu.');
             const formData = new FormData(form);
-            formData.append('recaptcha_response', 'adblock_blocked'); 
+            formData.append('recaptcha_response', 'adblock_blocked');
             sendFormData(form, formData);
         }
     });
 }
 
-/**
- * Inicjalizuje wysyłkę formularza "Ogólne Zapytanie".
- */
 function initOgolneAjaxForm() {
     const form = document.getElementById('form-ogolne');
     if (!form) return;
@@ -346,7 +316,7 @@ function initOgolneAjaxForm() {
             setTimeout(() => tooltip.classList.remove('is-visible'), 4000);
         }
     };
-    
+
     const imieInput = document.getElementById('ogolne-imie');
     const emailInput = document.getElementById('ogolne-email');
     const wiadomoscInput = document.getElementById('ogolne-wiadomosc');
@@ -368,7 +338,7 @@ function initOgolneAjaxForm() {
         }
 
         form.querySelectorAll('.validation-tooltip.is-visible').forEach(tt => tt.classList.remove('is-visible'));
-        
+
         if (typeof grecaptcha !== 'undefined') {
             grecaptcha.ready(function() {
             grecaptcha.execute('6Lfy1ssrAAAAAETjyQuFUu0Jh5oMg7Zj_Idd4IA4', { action: 'submit_projekt' }).then(function(token) {
@@ -380,15 +350,12 @@ function initOgolneAjaxForm() {
         } else {
             console.warn('Google reCAPTCHA została zablokowana. Wysyłanie formularza bez tokenu.');
             const formData = new FormData(form);
-            formData.append('recaptcha_response', 'adblock_blocked'); 
+            formData.append('recaptcha_response', 'adblock_blocked');
             sendFormData(form, formData);
         }
     });
 }
 
-/**
- * Funkcja pomocnicza do wysyłania danych z formularza.
- */
 function sendFormData(form, formData) {
     const submitButton = form.querySelector('button[type="submit"]');
     const buttonTextSpan = submitButton
@@ -405,13 +372,13 @@ function sendFormData(form, formData) {
     })
     .then(response => response.json())
     .then(data => {
-        /* Pokaż komunikat jeśli jest kontener wiadomości */
+
         const messageContainer = form.querySelector('.form-messages');
         if (messageContainer) {
             messageContainer.textContent = data.message;
             messageContainer.className   = 'form-messages ' + data.status;
         } else if (data.status === 'success') {
-            /* Brak kontenera — pokaż alert lub zastąp formularz */
+
             alert(data.message);
         }
 
@@ -438,16 +405,12 @@ function sendFormData(form, formData) {
     });
 }
 
-
-/**
- * Inicjalizuje auto-rosnące pola textarea.
- */
 function initAutoGrowTextarea() {
     const textareas = document.querySelectorAll('textarea[style*="resize: none;"]');
 
     textareas.forEach(textarea => {
         const updateHeight = () => {
-            textarea.style.height = '1px'; 
+            textarea.style.height = '1px';
             textarea.style.height = textarea.scrollHeight + 'px';
             updateActivePanelHeight();
         };
@@ -464,20 +427,18 @@ function initAutoGrowTextarea() {
     });
 }
 
-
-// --- GŁÓWNY PUNKT WEJŚCIOWY SKRYPTU ---
 document.addEventListener("DOMContentLoaded", () => {
     const checkReady = setInterval(() => {
         if (window.gsap && (window.lenis || document.body.scrollHeight <= window.innerHeight)) {
             clearInterval(checkReady);
-            
+
             initContactFormSwitcher();
             initInteractiveSelector("service-selector", true);
             initInteractiveSelector("budget-selector", false);
-            initInteractiveSelector("wspolpraca-charakter", false); // <<< DODAJ WYWOŁANIE DLA NOWEGO SELEKTORA
+            initInteractiveSelector("wspolpraca-charakter", false);
             initWspolpracaAjaxForm();
             initProjektAjaxForm();
-            initOgolneAjaxForm(); 
+            initOgolneAjaxForm();
             initAutoGrowTextarea();
         }
     }, 100);
