@@ -459,3 +459,9 @@ h4.with-icon .title-icon {
     opacity: 1 !important;
     transform: translate(-50%, -50%) scale(1) !important;
 }
+
+@keyframes color-cycle2 {
+    0% { background-color: #ffd800; }
+    60% { background-color: #f1bd23; }
+    100% { background-color: #ffd800; }
+}
