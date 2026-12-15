@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafał Kurek - Brand Designer</title>
+
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preload" href="webfonts/DesignerSans.otf" as="font" type="font/otf" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset-and-typo.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="preload" href="css/form-style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="css/brief.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="css/form-style.css">
+        <link rel="stylesheet" href="css/brief.css">
+    </noscript>
+</head>
+<body>
+
+    <div class="page-transition-overlay"></div>
+
+    <div class="preloader" style="--preloader-bg: #5e4caf; --preloader-purple: #000000;">
+        <div class="preloader-layer preloader-layer--purple"></div>
+        <div class="preloader-layer preloader-layer--main">
+            <div class="preloader-content">
+                <div class="preloader-words">
+                    <span class="word active">INSIGHT</span>
+                    <span class="word">STRATEGY</span>
+                    <span class="word">CREATE</span>
+                    <span class="word">IMPACT</span>
+                </div>
+                <div class="preloader-status">
+                    <p class="czarne">Proszę czekać</p>
+                    <p class="czarne"><span id="percentage">0</span>%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="logo-mask-container">
+        <div class="logo-inner-wrapper">
+            <a href="/" aria-label="Strona główna">
+                <span class="logo-type logo-full">RAFAL_KUREK</span>
+                <img src="svg/logo-short-black.svg" alt="Logo RK" class="logo-svg logo-short">
+            </a>
+        </div>
+    </div>
+
+    <div class="logo-mask-container logo-white-version">
+        <div class="logo-inner-wrapper">
+            <a href="/" aria-label="Strona główna">
+                <span class="logo-type logo-full">RAFAL_KUREK</span>
+                <img src="svg/logo-short-white.svg" alt="" class="logo-svg logo-short">
+            </a>
+        </div>
+    </div>
+
+    <div class="logo-text-container">
+        <p class="logo-descriptor"></p>
+    </div>
+
+    <div class="scroll-progress-indicator"></div>
+
+    <div class="scroll-progress-percentage">
+        <span id="scroll-percentage-value">0</span>%
+    </div>
+
+    <div class="custom-scrollbar">
+        <div class="scrollbar-thumb"></div>
+    </div>
+
+    <button class="menu-toggle-btn" aria-label="Przełącz nawigację" aria-controls="menu-overlay" aria-expanded="false">
+        <div class="menu-toggle-label-wrapper">
+            <div class="menu-toggle-label-inner">
+                <span class="menu-toggle-label-closed">MENU</span>
+                <span class="menu-toggle-label-open">WRÓĆ</span>
+            </div>
+        </div>
+    </button>
+
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p class="cookie-text">
+                Ta strona używa ciasteczek.<br>
+                <a href="/polityka-prywatnosci">Czytaj więcej.</a>
+            </p>
+            <button class="cookie-accept-button magnetic-item" id="cookieAcceptBtn">AKCEPTUJ</button>
+        </div>
+    </div>
+
+    <div class="logo-hover-cursor custom-cursor-element" aria-hidden="true">
+        <img src="smile.svg" alt="Uśmiechnięta ikona">
+    </div>
+
+    <div class="page-wrapper">
+        <header class="main-header">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="js-reveal-nav-item">Portfolio</a></li>
+                    <li><a href="omnie.html" class="js-reveal-nav-item">O Mnie</a></li>
+                    <li><a href="kontakt.html" class="js-reveal-nav-item">Kontakt</a></li>
+                </ul>
+                <a href="#" class="nav-icon-link js-reveal-nav-item" aria-label="Link specjalny">
+                    <img src="svg/wow1.svg" class="icon-base" alt="">
+                    <img src="svg/wow2.svg" class="icon-hover" alt="">
+                </a>
+            </nav>
+        </header>
+
+        <main class="content clearfix">
+            <div id="hero"></div>
+
+            <div class="project-hero-container section section-dark-bg js-color-section" data-bg-color="#f2f1ef" data-font-color="#090909" data-logo-theme="dark">
+                <section data-header-text="BRAND and WEB DESIGNER" class="contact-title">
+                    <h1 class="weight500 top100">Zacznijmy rozmowę</h1>
+                </section>
+            </div>
+
+            <section class="contact-section section small section-light grid-row js-menu-trigger" data-logo-theme="dark">
+                <div class="sto_full sticky-column-wrapper top40">
+                    <div class="one_fourth sticky-column">
+                        <h4 class="width40 weight500 size20 no-margin-top">
+                            Każda współpraca zaczyna się od rozmowy. Napisz, opowiedz o swoim projekcie i celach. Odpowiem w ciągu 24 godzin i zaproponuję kolejne kroki.
+                        </h4>
+                    </div>
+
+                    <div class="one_half_fluid top24">
+                        <div class="contact-prompt">
+                            <h4 class="onesix weight500 with-icon">
+                                <img src="svg/arrow-diagonal2.svg" class="title-icon" alt="">
+                                Wybierz, a następnie wypełnij formularz.
+                            </h4>
+                        </div>
+
+                        <div class="contact-options">
+                            <button class="contact-option-btn" data-target="panel-projekt">Nowy Projekt</button>
+                            <button class="contact-option-btn" data-target="panel-wspolpraca">Współpraca</button>
+                            <button class="contact-option-btn" data-target="panel-ogolne">Ogólne zapytanie</button>
+                        </div>
+
+                        <div class="contact-panels">
+                            <div class="contact-panel" id="panel-projekt">
+                                <form id="form-projekt" method="post" action="contact-projekt.php" novalidate>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <input type="text" id="projekt-imie" name="imie" placeholder=" " autocomplete="given-name" required>
+                                            <label for="projekt-imie">Imię</label>
+                                            <span class="base-line"></span>
+                                            <span class="focus-line"></span>
+                                            <div class="validation-tooltip"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" id="projekt-firma" name="firma" placeholder=" " autocomplete="organization">
+                                            <label for="projekt-firma">Firma (opcjonalnie)</label>
+                                            <span class="base-line"></span>
+                                            <span class="focus-line"></span>
+                                            <div class="validation-tooltip"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <input type="email" id="projekt-email" name="email" placeholder=" " required>
+                                            <label for="projekt-email">E-mail</label>
+                                            <span class="base-line"></span>
+                                            <span class="focus-line"></span>
+                                            <div class="validation-tooltip"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="tel" id="projekt-telefon" name="telefon" placeholder=" ">
+                                            <label for="projekt-telefon">Telefon (opcjonalnie)</label>
+                                            <span class="base-line"></span>
+                                            <span class="focus-line"></span>
+                                            <div class="validation-tooltip"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-interactive-selector" id="service-selector">
+                                        <div class="selector-label-area">
+                                            <label class="selector-label">Czego dotyczy projekt? (możesz wybrać kilka)</label>
+                                            <span class="selector-base-line"></span>
+                                        </div>
+                                        <div class="selector-buttons">
+                                            <button type="button" class="selector-btn service-btn" data-value="Branding">Branding</button>
+                                            <button type="button" class="selector-btn service-btn" data-value="Strona www & UX/UI">Strona www & UX/UI</button>
+                                            <button type="button" class="selector-btn service-btn" data-value="Odświeżenie marki">Odświeżenie marki</button>
+                                            <button type="button" class="selector-btn service-btn" data-value="Inne">Inne</button>
+                                        </div>
+                                        <input type="hidden" name="uslugi" id="projekt-uslugi">
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-interactive-selector" id="budget-selector">
+                                        <div class="selector-label-area">
+                                            <label class="selector-label" id="budget-label-trigger">Szacowany budżet w PLN</label>
+                                            <span class="selector-base-line"></span>
+                                        </div>
+                                        <div class="selector-buttons">
+                                            <button type="button" class="selector-btn budget-btn" data-value="do 5 tys.">do 5 tys.</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="5-10 tys.">5-10 tys.</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="10-20 tys.">10-20 tys.</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="20+ tys.">20+ tys.</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="do ustalenia">do ustalenia</button>
+                                        </div>
+                                        <input type="hidden" name="budzet" id="projekt-budzet-hidden">
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <textarea id="projekt-wiadomosc" name="wiadomosc" placeholder=" " required style="resize: none;"></textarea>
+                                        <label for="projekt-wiadomosc">Opowiedz więcej o swoim projekcie</label>
+                                        <span class="base-line"></span>
+                                        <span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-footer">
+                                        <div class="form-submit-wrapper">
+                                            <button type="submit" class="liquid-button liquid-button-contact">
+                                                <span class="btn-icon">
+                                                    <img src="svg/kopertaopen.svg" class="btn-icon-default" alt="">
+                                                    <img src="svg/kopertaclose.svg" class="btn-icon-hover" alt="">
+                                                </span>
+                                                <span class="btn-text"><span>Rozpocznijmy rozmowę</span></span>
+                                            </button>
+                                        </div>
+                                        <div class="form-consent">
+                                            <p class="width40">
+                                                Klikając przycisk "Rozpocznijmy rozmowę", zgadzasz się z warunkami naszej
+                                                <a href="/polityka-prywatnosci" target="_blank">Polityki prywatności</a>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="contact-panel" id="panel-wspolpraca">
+                                <form id="form-wspolpraca" method="post" action="contact-wspolpraca.php" novalidate>
+                                    <div class="form-group">
+                                        <input type="text" id="wspolpraca-imie" name="imie_firma" placeholder=" " required>
+                                        <label for="wspolpraca-imie">Twoje imię / Nazwa firmy</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="wspolpraca-specjalizacja" name="specjalizacja" placeholder=" ">
+                                        <label for="wspolpraca-specjalizacja">Twoja specjalizacja / Rola (opcjonalnie)</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <input type="email" id="wspolpraca-email" name="email" placeholder=" " required>
+                                            <label for="wspolpraca-email">E-mail</label>
+                                            <span class="base-line"></span><span class="focus-line"></span>
+                                            <div class="validation-tooltip"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="url" id="wspolpraca-portfolio" name="portfolio" placeholder=" ">
+                                            <label for="wspolpraca-portfolio">Portfolio / Strona www (opcjonalnie)</label>
+                                            <span class="base-line"></span><span class="focus-line"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-interactive-selector" id="wspolpraca-charakter">
+                                        <div class="selector-label-area">
+                                            <label class="selector-label">Charakter proponowanej współpracy</label>
+                                            <span class="selector-base-line"></span>
+                                        </div>
+                                        <div class="selector-buttons">
+                                            <button type="button" class="selector-btn budget-btn" data-value="Podwykonawstwo">Podwykonawstwo</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="Partnerstwo">Partnerstwo</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="Współpraca">Współpraca</button>
+                                            <button type="button" class="selector-btn budget-btn" data-value="Inna propozycja">Inna propozycja</button>
+                                        </div>
+                                        <input type="hidden" name="charakter_wspolpracy" id="wspolpraca-charakter-hidden">
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <textarea id="wspolpraca-wiadomosc" name="wiadomosc" placeholder=" " required style="resize: none;"></textarea>
+                                        <label for="wspolpraca-wiadomosc">Opisz krótko propozycję</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-footer">
+                                        <div class="form-submit-wrapper">
+                                            <button type="submit" class="liquid-button liquid-button-contact">
+                                                <span class="btn-icon">
+                                                    <img src="svg/kopertaopen.svg" class="btn-icon-default" alt="">
+                                                    <img src="svg/kopertaclose.svg" class="btn-icon-hover" alt="">
+                                                </span>
+                                                <span class="btn-text"><span>Wyślij propozycję</span></span>
+                                            </button>
+                                        </div>
+                                        <div class="form-consent">
+                                            <p class="width40">
+                                                Klikając przycisk "Wyślij propozycję", zgadzasz się z warunkami naszej
+                                                <a href="/polityka-prywatnosci" target="_blank">Polityki prywatności</a>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="contact-panel" id="panel-ogolne">
+                                <p class="form-intro-text js-stylize-letters">
+                                    Jeśli chcesz o coś dopytać przed podjęciem decyzji, Twoja sprawa nie pasuje do pozostałych kategorii lub chcesz się przywitać – jesteś we właściwym miejscu.
+                                </p>
+
+                                <form id="form-ogolne" method="post" action="contact-generic.php" novalidate>
+                                    <div class="form-group">
+                                        <input type="text" id="ogolne-imie" name="imie_firma" placeholder=" " required>
+                                        <label for="ogolne-imie">Twoje imię / Nazwa firmy</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="email" id="ogolne-email" name="email" placeholder=" " required>
+                                        <label for="ogolne-email">E-mail</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <textarea id="ogolne-wiadomosc" name="wiadomosc" placeholder=" " required style="resize: none;"></textarea>
+                                        <label for="ogolne-wiadomosc">Wiadomość</label>
+                                        <span class="base-line"></span><span class="focus-line"></span>
+                                        <div class="validation-tooltip"></div>
+                                    </div>
+
+                                    <div class="form-footer">
+                                        <div class="form-submit-wrapper">
+                                            <button type="submit" class="liquid-button liquid-button-contact">
+                                                <span class="btn-icon">
+                                                    <img src="svg/kopertaopen.svg" class="btn-icon-default" alt="">
+                                                    <img src="svg/kopertaclose.svg" class="btn-icon-hover" alt="">
+                                                </span>
+                                                <span class="btn-text"><span>Rozpocznijmy rozmowę</span></span>
+                                            </button>
+                                        </div>
+                                        <div class="form-consent">
+                                            <p class="width40">
+                                                Klikając przycisk "Rozpocznijmy rozmowę", zgadzasz się z warunkami naszej
+                                                <a href="/polityka-prywatnosci" target="_blank">Polityki prywatności</a>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scroll-section section section-light grid-row js-menu-trigger top80 js-color-section" data-bg-color="#f2f1ef" data-font-color="#090909" data-logo-theme="dark">
+                <div class="sto_full">
+                    <div class="image-reveal-background">
+                        <div class="image-reveal-mask">
+                            <img src="img/dopodmiany.webp" alt="do podmiany">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scroll-section section-dark-bg js-color-section" data-bg-color="#090909" data-font-color="#fcfcfc" data-logo-theme="light">
+                <div class="sto_full_end">
+                    <div class="one_half">
+                        <h1 class="js-stylize-letters">
+                            Masz projekt, o którym <br>chcesz porozmawiać?
+                        </h1>
+                    </div>
+                    <div class="one_half">
+                        <p>
+                            Napisz do mnie. Opowiedz, co planujesz. <br>Odpowiem w ciągu 24 godzin.
+                        </p>
+                        <a href="kontakt.html" class="liquid-button" aria-label="Przejdź do kontaktu">
+                            <span class="btn-icon"></span>
+                            <span class="btn-text">
+                                <span>Napisz do mnie</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="sto_footer">
+                        <div class="one_half">
+                            <img src="svg/logo_white_1on2.svg" alt="Logo Rafał Kurek - stopka" class="logo-footer-two">
+                        </div>
+                        <div class="one_half space-between-vertical">
+                            <img src="svg/logo_white_2on2.svg" alt="Logo Rafał Kurek - stopka" class="logo-footer-two">
+                        </div>
+
+                        <div class="one_half top24 bottom24">
+                            <p class="onefour">© 2025 WSZELKIE PRAWA ZASTRZEŻONE</p>
+                        </div>
+
+                        <div class="one_fourth footer-info-box top24 bottom24">
+                            <div class="align-bottom">
+                                <a href="https://www.instagram.com/rafalkurek_design/" class="footer-link" target="_blank" rel="noopener noreferrer">
+                                    <span class="footer-icon icon-diagonal"></span>
+                                    <span class="footer-text">INSTAGRAM</span>
+                                </a>
+                                <a href="#" class="footer-link" target="_blank" rel="noopener noreferrer">
+                                    <span class="footer-icon icon-diagonal"></span>
+                                    <span class="footer-text">Behance</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="#hero" class="footer-link scroll-top js-scroll-to">
+                                    <span class="footer-icon-group">
+                                        <span class="footer-icon icon-up"></span>
+                                        <span class="footer-icon icon-up"></span>
+                                    </span>
+                                    <span class="footer-text">DO GÓRY</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render= "></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/contact.js" defer></script>
+
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+        <defs>
+            <filter id="goo-button">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 30 -19" result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+            </filter>
+        </defs>
+    </svg>
+</body>
+</html>
