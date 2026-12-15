@@ -1,4 +1,12 @@
 @font-face {
+    font-family: 'Satoshi';
+    src: url('../webfonts/Satoshi-Variable.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'DesignerSans';
     src: url('../webfonts/DesignerSans.woff2') format('woff2'), url('../webfonts/DesignerSans.otf') format('opentype');
     font-display: swap;
