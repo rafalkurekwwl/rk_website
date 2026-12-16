@@ -2512,6 +2512,10 @@ li a:not([class]):focus-visible {
     padding-bottom: var(--padding-top-l);
 }
 
+.principles-label-row {
+    padding-bottom: 24px;
+}
+
 .principles-label {
     font-size: var(--font-s);
     line-height: 24px;
@@ -2519,7 +2523,7 @@ li a:not([class]):focus-visible {
 }
 
 .principles-words {
-    margin-top: 24px;
+    margin: 0;
 }
 
 .principles-word {
@@ -2552,11 +2556,18 @@ li a:not([class]):focus-visible {
     margin: 3rem 0 0;
 }
 
-@media (min-width: 1024px) {
-    .principles-list {
-        padding-top: 48px;
+@media (max-width: 1023px) {
+    .principles-aside {
+        order: -1;
+        margin-bottom: 2rem;
     }
 
+    .principles-label-row {
+        order: -2;
+    }
+}
+
+@media (min-width: 1024px) {
     .principles-sticky {
         scroll-margin-top: calc(var(--logo-height) + 2 * var(--grid-margin));
         will-change: transform;
